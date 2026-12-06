@@ -1,0 +1,903 @@
+/* Import custom Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap');
+
+/* =========================================
+   Typography Styles
+   ========================================= */
+
+/* 2a. Change overall font family */
+body {
+  font-family: 'Inter', sans-serif !important;
+}
+
+/* 2b. Headings (<h1> - <h6>) */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif !important;
+  color: #38bdf8 !important; /* Cyan-blue accent distinct from original white */
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 3.1rem !important;
+}
+
+h2 {
+  font-size: 2.2rem !important;
+}
+
+h3 {
+  font-size: 1.5rem !important;
+}
+
+/* 2c. Paragraph styles */
+p {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #cbd5e1 !important; /* Softer slate-grey text */
+}
+
+/* =========================================
+   Buttons & Links
+   ========================================= */
+
+/* 3a. Buttons & pseudo-classes (:hover, :active) */
+.btn-primary,
+.btn-outline,
+button[type="submit"] {
+  background-color: #0284c7 !important;
+  border: 2px solid #38bdf8 !important;
+  color: #ffffff !important;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  border-radius: 8px !important;
+  padding: 10px 24px !important;
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover,
+.btn-outline:hover,
+button[type="submit"]:hover {
+  background-color: #38bdf8 !important;
+  color: #0f172a !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+}
+
+.btn-primary:active,
+.btn-outline:active,
+button[type="submit"]:active {
+  background-color: #0369a1 !important;
+  color: #ffffff !important;
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* 3b. Links */
+a {
+  color: #38bdf8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+/* =========================================
+   Spacing & Layout Improvements
+   ========================================= */
+
+/* 4a. Custom margin & padding in About, Resume, and Portfolio sections */
+#about,
+#resume,
+#portfolio,
+.about.section,
+.resume.section,
+.portfolio.section {
+  padding-top: 90px !important;
+  padding-bottom: 90px !important;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+#about .container,
+#resume .container,
+#portfolio .container {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
+/* 4b. Content block borders, border-radius, and box-shadows */
+#about .content,
+#resume .resume-item,
+#portfolio .portfolio-item,
+.service-item {
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  border-radius: 14px !important;
+  padding: 24px !important;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#about .content:hover,
+#resume .resume-item:hover,
+#portfolio .portfolio-item:hover,
+.service-item:hover {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.2) !important;
+}
+
+/* =========================================
+   Custom Styles
+   ========================================= */
+
+/* Component 1: Navigation Menu Links (3+ properties changed) */
+.navmenu a,
+.navmenu a:focus {
+  background-color: rgba(56, 189, 248, 0.08) !important; /* 1. Subtle background tint */
+  border-radius: 6px !important;                         /* 2. Rounded pill edges */
+  padding: 8px 14px !important;                          /* 3. Custom inner spacing */
+  border-bottom: 2px solid transparent !important;       /* 4. Bottom accent indicator */
+  transition: all 0.2s ease;
+}
+
+.navmenu a:hover,
+.navmenu .active,
+.navmenu .active:focus {
+  background-color: rgba(56, 189, 248, 0.2) !important;
+  border-bottom: 2px solid #38bdf8 !important;
+  color: #ffffff !important;
+}
+
+/* Component 2: Back-to-Top / Scroll-Top Button (3+ properties changed) */
+#scroll-top,
+.scroll-top {
+  background-color: #0f172a !important;                  /* 1. Dark slate background */
+  border: 2px solid #38bdf8 !important;                  /* 2. Crisp cyan outline */
+  border-radius: 12px !important;                        /* 3. Squircle shape instead of circle */
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25) !important; /* 4. Soft glow shadow */
+}
+
+#scroll-top:hover,
+.scroll-top:hover {
+  background-color: #38bdf8 !important;
+  color: #0f172a !important;
+}
+
+/* =========================================
+   Lists & Table Styling
+   ========================================= */
+
+/* 1a. Custom unordered list using ::before pseudo-element */
+#services ul:not(ol ul):not(ul ul),
+.services ul:not(ol ul):not(ul ul) {
+  list-style: none !important;
+  padding-left: 0 !important;
+}
+
+#services ul:not(ol ul):not(ul ul) > li,
+.services ul:not(ol ul):not(ul ul) > li {
+  position: relative;
+  padding-left: 24px;
+  margin-bottom: 10px;
+}
+
+#services ul:not(ol ul):not(ul ul) > li::before,
+.services ul:not(ol ul):not(ul ul) > li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+/* 1a. Custom ordered list using CSS counters & ::before */
+#services ol,
+.services ol {
+  list-style: none !important;
+  counter-reset: step-counter;
+  padding-left: 0 !important;
+}
+
+#services ol > li,
+.services ol > li {
+  counter-increment: step-counter;
+  position: relative;
+  padding-left: 34px;
+  margin-bottom: 12px;
+}
+
+#services ol > li::before,
+.services ol > li::before {
+  content: "0" counter(step-counter) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #38bdf8;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* 1b. Distinct style for the nested list inside the ordered list */
+#services ol ul,
+.services ol ul {
+  list-style: none !important;
+  counter-reset: sub-counter;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  padding: 10px 14px !important;
+  border-left: 2px solid #38bdf8;
+  background-color: rgba(56, 189, 248, 0.06);
+  border-radius: 0 8px 8px 0;
+}
+
+#services ol ul > li,
+.services ol ul > li {
+  counter-increment: sub-counter;
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 6px;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+}
+
+#services ol ul > li::before,
+.services ol ul > li::before {
+  content: counter(sub-counter, lower-alpha) ")";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+/* 2. Table styling: distinct header, :hover effect, consistent padding, centered text */
+#services table,
+.services table {
+  --bs-table-bg: transparent !important;
+  --bs-table-border-color: #ffffff !important;
+  border-color: #ffffff !important;
+  text-align: center !important;
+}
+
+/* 2a. Header row distinct from body cells */
+#services table thead th,
+.services table thead th {
+  background-color: rgba(56, 189, 248, 0.18) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid #38bdf8 !important;
+  padding: 16px 18px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* 2c. Consistent padding & center alignment for table body cells */
+#services table tbody td,
+.services table tbody td {
+  padding: 16px 18px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+/* 2b. Row :hover effect */
+#services table tbody tr,
+.services table tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+#services table tbody tr:hover,
+.services table tbody tr:hover {
+  background-color: rgba(56, 189, 248, 0.1) !important;
+}
+
+/* =========================================
+   Progress Tab
+   ========================================= */
+
+#skill-progress {
+  padding: 80px 0;
+}
+
+/* 3. XP, Level, and Rank Info Panel */
+.progress-stats-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  background-color: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 12px;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stat-value small {
+  font-size: 1rem;
+  color: #38bdf8;
+}
+
+.rank-badge {
+  color: #38bdf8;
+}
+
+.stat-subtext {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+
+/* 2. Skill Kanban Board Layout */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.kanban-column {
+  background-color: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.kanban-column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+}
+
+.kanban-column-header h3 {
+  margin: 0 !important;
+  font-size: 1.25rem !important;
+}
+
+.column-count {
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background-color: rgba(56, 189, 248, 0.15);
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Individual Skill Cards */
+.skill-card {
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 16px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-3px);
+  border-color: #38bdf8;
+  box-shadow: 0 6px 18px rgba(56, 189, 248, 0.2);
+}
+
+.skill-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.skill-name {
+  font-size: 1.05rem !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+.skill-xp {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.12);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+
+/* Status Badges */
+.skill-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.status-planned {
+  background-color: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+}
+
+.status-progress {
+  background-color: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+}
+
+.status-completed {
+  background-color: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+/* Responsive Stacking on Smaller Screens */
+@media (max-width: 992px) {
+  .progress-stats-panel,
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   XP Progress Bar & Skill Stats
+   ========================================= */
+
+/* 4. Experience Points Progress Bar */
+.xp-progress-wrapper {
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.xp-progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.xp-progress-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.xp-progress-meta {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+/* Distinct track (remaining) vs. fill (completed) */
+.xp-progress-track {
+  width: 100%;
+  height: 16px;
+  background-color: rgba(148, 163, 184, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.xp-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+  transition: width 0.35s ease;
+}
+
+.xp-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  margin-top: 10px;
+}
+
+/* 5. User Skill Progress Statistics Area (Grid + Flex) */
+.skill-stats-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-color: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.skill-stat-label {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.skill-stat-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #38bdf8;
+}
+
+/* 6. Responsive Layout & Overflow Safety */
+#skill-progress,
+#skill-progress * {
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .skill-stats-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   CSS Shapes & Water splash effect
+   ========================================= */
+
+   /* Darker Animated Gradient Background in Services Section */
+#services,
+.services.section {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(-45deg, #04070e, #071324, #051b26, #090d16) !important;
+  background-size: 350% 350% !important;
+  animation: servicesDarkGradientShift 16s ease infinite !important;
+}
+
+@keyframes servicesDarkGradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Subtle Multi-Ring Water Wave Effect */
+.water-splash-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+}
+
+.water-wave-group {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.water-ring {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(125, 211, 252, 0.22) 35%,
+    rgba(186, 230, 253, 0.35) 55%,
+    rgba(56, 189, 248, 0) 75%
+  );
+  box-shadow:
+    0 0 14px rgba(125, 211, 252, 0.25),
+    inset 0 0 10px rgba(224, 242, 254, 0.2);
+  filter: blur(1.5px);
+  transform: scale(0.25);
+  opacity: 0;
+  animation: waterWaveExpand 1.9s cubic-bezier(0.18, 0.85, 0.32, 1) forwards;
+}
+
+.water-ring:nth-child(2) {
+  animation-delay: 0.24s;
+}
+
+.water-ring:nth-child(3) {
+  animation-delay: 0.48s;
+}
+
+.water-ring:nth-child(4) {
+  animation-delay: 0.72s;
+}
+
+@keyframes waterWaveExpand {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.75;
+  }
+  65% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(6.2);
+    opacity: 0;
+  }
+}
+
+/* 2. Animated CSS Shapes in About Section (at least 2 shapes) */
+#about,
+.about.section {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-shapes-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure About content sits cleanly above decorative shapes */
+#about > .container,
+.about.section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Shape 1: Pulsing / Scaling & Floating Circle */
+.css-shape.shape-circle {
+  position: absolute;
+  top: 12%;
+  right: 6%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid rgba(56, 189, 248, 0.45);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 70%);
+  animation: circleFloatPulse 6s ease-in-out infinite;
+}
+
+@keyframes circleFloatPulse {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-16px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+/* Shape 2: Rotating & Floating Triangle */
+.css-shape.shape-triangle {
+  position: absolute;
+  bottom: 12%;
+  left: 5%;
+  width: 0;
+  height: 0;
+  border-left: 34px solid transparent;
+  border-right: 34px solid transparent;
+  border-bottom: 60px solid rgba(56, 189, 248, 0.24);
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.2));
+  animation: triangleSpinFloat 10s linear infinite;
+}
+
+@keyframes triangleSpinFloat {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(180deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(360deg);
+  }
+}
+
+
+
+
+/* Lab 11: Contact Form Styling */
+   
+.lab11-form .form-label {
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.lab11-form .form-control {
+  background-color: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.lab11-form .form-control::placeholder {
+  color: #64748b;
+}
+
+.lab11-form .form-control:focus {
+  background-color: rgba(15, 23, 42, 0.95);
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
+}
+
+.rating-output {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+.lab11-range {
+  accent-color: #38bdf8;
+  cursor: pointer;
+}
+
+.lab11-submit-btn:disabled,
+.lab11-submit-btn.is-disabled-state {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.lab11-result-box {
+  background-color: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  border-radius: 12px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.lab11-result-lines p {
+  margin-bottom: 6px !important;
+}
+
+.lab11-avg-line {
+  color: #38bdf8 !important;
+  font-size: 1.15rem !important;
+}
+
+.lab11-divider {
+  border-color: rgba(56, 189, 248, 0.25);
+  margin: 10px 0 12px;
+}
+
+.lab11-form .form-control.is-invalid-field,
+.lab11-form .form-range.is-invalid-field {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 0.2rem rgba(239, 68, 68, 0.22) !important;
+}
+
+.field-error {
+  display: none;
+  color: #f87171;
+  font-size: 0.82rem;
+  margin-top: 5px;
+}
+
+.field-error.is-visible {
+  display: block;
+}
+
+.lab11-clear-btn {
+  background-color: transparent !important;
+  border: 2px solid rgba(148, 163, 184, 0.5) !important;
+  color: #e2e8f0 !important;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  border-radius: 8px !important;
+  padding: 10px 22px !important;
+  transition: all 0.2s ease;
+}
+
+.lab11-clear-btn:hover {
+  border-color: #38bdf8 !important;
+  color: #38bdf8 !important;
+}
+
+.lab12-skill-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lab12-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lab12-skill-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.lab12-skill-xp {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #38bdf8;
+  white-space: nowrap;
+}
+
+.lab12-card-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lab12-draggable-card {
+  cursor: grab;
+  transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lab12-draggable-card:active {
+  cursor: grabbing;
+}
+
+.lab12-draggable-card.is-dragging {
+  opacity: 0.55;
+  transform: scale(0.98);
+}
+
+.kanban-column.drag-over {
+  outline: 2px dashed rgba(56, 189, 248, 0.75);
+  outline-offset: -4px;
+  background-color: rgba(56, 189, 248, 0.06);
+}
